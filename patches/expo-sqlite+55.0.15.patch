@@ -1,0 +1,15 @@
+diff --git a/node_modules/expo-sqlite/build/SQLiteDevToolsClient.js b/node_modules/expo-sqlite/build/SQLiteDevToolsClient.js
+index 17bee2b..feef218 100644
+--- a/node_modules/expo-sqlite/build/SQLiteDevToolsClient.js
++++ b/node_modules/expo-sqlite/build/SQLiteDevToolsClient.js
+@@ -22,6 +22,10 @@ async function maybeInitClientAsync() {
+     if (!__DEV__ || client != null) {
+         return;
+     }
++    // SSR / Node (e.g. Expo Router static render): no browser — expo/devtools uses `window`.
++    if (typeof window === 'undefined') {
++        return;
++    }
+     await lock.acquireAsync();
+     try {
+         const { getDevToolsPluginClientAsync } = require('expo/devtools');

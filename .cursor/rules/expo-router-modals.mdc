@@ -1,0 +1,12 @@
+---
+description: Full-screen flows use Expo Router stack modals, not React Native Modal
+globs: "**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# Full-screen UI vs `Modal` from `react-native`
+
+- Use **`Modal` from `react-native` only** for **small, centered prompts**: confirmations, short alerts, compact pickers. Keep them **transparent backdrop + small card**; avoid `presentationStyle="fullScreen"` / slide-in **screens** here.
+- For **anything that behaves like a separate screen** (full-height content, lists, multi-step setup, headers with back): add a **route** under `src/app/` and present it with the **root `Stack`** using `presentation: 'modal'` (and `headerShown: true` when you need a title/back). Prefer `<Stack.Screen options={...} />` in the route file or in `app/_layout.tsx`.
+- **Do not** mount large flows as a second tree via RN `Modal` on top of tabs; use **`router.push()` / `router.back()`** so transitions, back stack, and accessibility match native patterns.
+- **Gate / redirect logic** that opens such a flow must live **inside a layout that has navigation context** (e.g. `(tabs)/_layout.tsx`), not as a sibling **outside** the `Stack` from `expo-router`.

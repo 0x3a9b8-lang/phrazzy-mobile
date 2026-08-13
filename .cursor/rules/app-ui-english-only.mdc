@@ -1,0 +1,11 @@
+---
+description: App UI and user-facing copy must be English only (no Russian or other non-English locales in product strings)
+globs: "**/*.{tsx,ts,jsx,js}"
+alwaysApply: true
+---
+
+# Product language: English only
+
+- All **user-visible strings** in this app (screens, buttons, labels, placeholders, `Alert`/`Toast` text, **`accessibilityLabel` / `accessibilityHint`**, navigation titles, errors shown to the user) must be **English**.
+- Do **not** add Russian (or other languages) to the codebase for UI unless the project later adds a proper **i18n** layer (e.g. `expo-localization` + translation files). Until then, **English only**.
+- Comments and commit messages may stay in English; keep UI copy consistent with the rest of the app (Decks, Review, etc.).

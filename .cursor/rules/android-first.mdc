@@ -1,0 +1,10 @@
+---
+description: Ship target is Android only for now; web/PWA later
+alwaysApply: true
+---
+
+# Platform scope (Phrazzy mobile)
+
+- **Primary target: Android.** Implement, test, and debug against Android builds (Expo dev client / `expo run:android`). Do not spend effort on iOS-specific behavior, App Store notes, or iOS-only APIs unless the user explicitly opts in.
+- **iOS:** out of scope until the user says otherwise.
+- **Web / PWA:** planned later; keep shared code reasonable for a future web target, but do not block or complicate the Android path for hypothetical web-only edge cases unless requested.
